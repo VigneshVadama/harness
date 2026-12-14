@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import NoReturn
@@ -101,7 +102,15 @@ def validate_docs() -> None:
     ]:
         if text not in readme:
             fail(f"README missing {text}")
-    if "missions/" not in read(ROOT / ".gitignore"):
+    gitignore = read(ROOT / ".gitignore")
+    ignored_by_git = (
+        subprocess.run(
+            ["git", "-C", str(ROOT), "check-ignore", "-q", "missions/"],
+            check=False,
+        ).returncode
+        == 0
+    )
+    if not ignored_by_git and "missions/" not in gitignore:
         fail(".gitignore must ignore missions/")
 
 
