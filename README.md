@@ -27,7 +27,7 @@ Use it for multi-file or multi-repo engineering work, or by naming `harness`. It
 - `worker`: executes one bounded mission and returns evidence.
 - `validator`: reviews adversarially and read-only, probes claims independently, and returns `accept`, `accept_with_fixes`, or `reject` in its final message.
 
-Models: orchestrator Opus, workers Sonnet, validator Haiku. The validator runs on Opus for destructive or replacing plans, migrations, and security-sensitive changes.
+Models: orchestrator on the strongest reasoning model (high effort), workers on a capable worker model, validator on a fast lightweight model (escalated to the strongest reasoning model for destructive or replacing plans, migrations, and security-sensitive changes).
 
 Shared state lives in an ignored mission folder. It is deleted when the mission closes, after durable lessons move into tracked files. The summary goes to the user.
 

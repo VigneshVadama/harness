@@ -12,9 +12,9 @@ MUST, MUST NOT, SHOULD, MAY are RFC 2119 keywords: capitalize them in every miss
 
 | Role | Duty | Model |
 |---|---|---|
-| orchestrator | scope, dispatch, integration, user comms, acceptance | Opus |
-| worker | one bounded mission, evidence, handoff | Sonnet |
-| validator | read-only adversarial review, independent probes | Haiku; the orchestrator picks Opus per mission for destructive or replacing plans, migrations, security-sensitive changes |
+| orchestrator | scope, dispatch, integration, user comms, acceptance | strongest reasoning model (high effort) |
+| worker | one bounded mission, evidence, handoff | capable worker model |
+| validator | read-only adversarial review, independent probes | fast lightweight model; the orchestrator escalates to the strongest reasoning model per mission for destructive or replacing plans, migrations, security-sensitive changes |
 
 ## Rules
 
